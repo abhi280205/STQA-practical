@@ -1,0 +1,18 @@
+<!doctype html>
+<html><head><title>SocialConnect - Registration</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<div class="container">
+<div class="logo">SocialConnect</div>
+<h2>Create Account</h2><p class="subtitle">Join our social community</p>
+{% if error %}<div class="error" id="registerError">{{ error }}</div>{% endif %}
+{% if success %}<div class="success" id="registerSuccess">{{ success }}</div>{% endif %}
+<form method="POST" id="registerForm">
+<label>Name</label><input id="name" name="name" type="text" placeholder="Enter your name">
+<label>Email</label><input id="email" name="email" type="text" placeholder="Enter your email">
+<label>Password</label><input id="password" name="password" type="password" placeholder="Create password">
+<label>Confirm Password</label><input id="confirm_password" name="confirm_password" type="password" placeholder="Confirm password">
+<button id="registerBtn" type="submit">Register</button>
+</form>
+<p class="link-text">Already have an account? <a id="loginLink" href="{{ url_for('login') }}">Login</a></p>
+</div>
+</body></html>

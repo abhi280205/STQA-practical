@@ -1,0 +1,16 @@
+<!doctype html>
+<html><head><title>SocialConnect - Login</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<div class="container">
+<div class="logo">SocialConnect</div>
+<h2>Login</h2><p class="subtitle">Connect with your friends</p>
+{% if error %}<div class="error" id="loginError">{{ error }}</div>{% endif %}
+<form method="POST" id="loginForm">
+<label>Email</label><input id="email" name="email" type="text" placeholder="Enter your email">
+<label>Password</label><input id="password" name="password" type="password" placeholder="Enter your password">
+<button id="loginBtn" type="submit">Login</button>
+</form>
+<p class="link-text">New user? <a id="registerLink" href="{{ url_for('register') }}">Create an account</a></p>
+<p class="demo">Demo: student@example.com / Test@12345</p>
+</div>
+</body></html>

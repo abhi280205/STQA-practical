@@ -1,0 +1,10 @@
+<!doctype html>
+<html><head><title>SocialConnect - Home</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<nav><div class="nav-logo">SocialConnect</div><div><span class="user">{{ name }}</span><a id="logoutBtn" href="{{ url_for('logout') }}">Logout</a></div></nav>
+<div class="home-container">
+<h1>Welcome, {{ name }}!</h1><p class="muted">You are successfully logged in as {{ email }}.</p>
+<div class="post-box"><h2>What's happening?</h2><textarea placeholder="Share something..." id="postText"></textarea><button id="postBtn">Post</button></div>
+{% for post in posts %}<div class="post"><div class="avatar">{{ post.name[0] }}</div><div><strong>{{ post.name }}</strong><p>{{ post.text }}</p><button class="small">Like</button><button class="small">Comment</button></div></div>{% endfor %}
+</div>
+</body></html>

@@ -1,0 +1,30 @@
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+import time
+# Open Chrome
+driver = webdriver.Chrome()
+# Open the text editor
+driver.get("file:///home/itadmin/TextEditorAutomation/text_editor.html")
+# Maximize browser
+driver.maximize_window()
+time.sleep(2)
+# Find text editor
+editor = driver.find_element(By.ID, "editor")
+# Enter text
+editor.send_keys("Hello! This text is entered using Selenium automation.")
+editor.send_keys("\nThis is a Linux text editor automation experiment.")
+time.sleep(2)
+# Click Save button
+save_button = driver.find_element(By.ID, "saveBtn")
+save_button.click()
+time.sleep(2)
+# Verify save message
+message = driver.find_element(By.ID, "message")
+print("Result:", message.text)
+if message.text == "Document saved successfully!":
+print("TEST PASSED")
+else:
+print("TEST FAILED")
+time.sleep(3)
+# Close browser
+driver.quit()
